@@ -1,0 +1,1893 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>张凯帅 · 摄影摄像师</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black: #000000;
+      --deep-black: #030303;
+      --dark-surface: #1a1a1a;
+      --white: #ffffff;
+      --near-white: #fefefe;
+      --cool-cloud: #e9ecf2;
+      --border-dark: #27272a;
+      --charcoal: #404040;
+      --near-charcoal: #3f3f3f;
+      --cool-slate: #767d88;
+      --mid-slate: #7d848e;
+      --muted-gray: #a7a7a7;
+      --cool-silver: #c9ccd1;
+      --light-silver: #d0d4d4;
+      --accent: #e85d4a;
+      --spacing-xs: 4px;
+      --spacing-sm: 8px;
+      --spacing-md: 16px;
+      --spacing-lg: 24px;
+      --spacing-xl: 48px;
+      --spacing-2xl: 78px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    ::selection { background: var(--accent); color: var(--white); }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--border-dark); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--cool-slate); }
+
+    /* ── Navigation ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 0 var(--spacing-xl);
+      height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(39,39,42,0.6);
+      transition: all 0.4s ease;
+    }
+    nav .nav-logo {
+      font-size: 14px; font-weight: 600;
+      letter-spacing: 0.35px; text-transform: uppercase;
+      color: var(--cool-slate);
+    }
+    nav .nav-logo span { color: var(--accent); }
+    nav .nav-links { display: flex; gap: var(--spacing-lg); }
+    nav .nav-links a {
+      font-size: 13px; font-weight: 400;
+      color: var(--cool-slate);
+      text-decoration: none;
+      letter-spacing: 0.2px;
+      transition: color 0.2s;
+    }
+    nav .nav-links a:hover { color: var(--white); }
+    nav .nav-cta {
+      font-size: 13px; font-weight: 500;
+      padding: 8px 18px;
+      background: var(--accent);
+      color: var(--white) !important;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.3px;
+      transition: opacity 0.2s !important;
+    }
+    nav .nav-cta:hover { opacity: 0.85; }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: 
+        radial-gradient(ellipse 80% 60% at 60% 40%, rgba(232,93,74,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 20% 60%, rgba(118,125,136,0.1) 0%, transparent 50%),
+        linear-gradient(180deg, #000 0%, #050505 100%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image: 
+        linear-gradient(rgba(39,39,42,0.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(39,39,42,0.3) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 80%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 1200px; margin: 0 auto;
+      padding: 120px var(--spacing-xl) var(--spacing-xl);
+      width: 100%;
+    }
+    .hero-label {
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: var(--spacing-lg);
+      display: flex; align-items: center; gap: var(--spacing-sm);
+    }
+    .hero-label::before {
+      content: '';
+      width: 24px; height: 1px;
+      background: var(--accent);
+    }
+    .hero-name {
+      font-size: clamp(52px, 8vw, 96px);
+      font-weight: 700;
+      letter-spacing: -3px;
+      line-height: 0.95;
+      color: var(--white);
+      margin-bottom: var(--spacing-md);
+    }
+    .hero-name .highlight { color: var(--accent); }
+    .hero-tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, rgba(232,93,74,0.15) 0%, rgba(37,244,238,0.1) 100%);
+      border: 1px solid rgba(232,93,74,0.3);
+      border-radius: 50px;
+      padding: 12px 24px;
+      margin-bottom: 16px;
+    }
+    .tagline-icon {
+      font-size: 20px;
+    }
+    .tagline-text {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.5px;
+    }
+    .hero-philosophy {
+      font-size: 15px;
+      color: var(--cool-slate);
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+    .hero-role {
+      font-size: 18px;
+      color: var(--silver);
+      margin-bottom: 24px;
+      font-weight: 300;
+    }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: var(--spacing-md);
+      margin-bottom: var(--spacing-xl);
+    }
+    .hero-meta-item {
+      display: flex; align-items: center; gap: var(--spacing-sm);
+      font-size: 13px; color: var(--muted-gray);
+    }
+    .hero-meta-item .dot {
+      width: 4px; height: 4px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+    .hero-actions { display: flex; gap: var(--spacing-md); flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: var(--spacing-sm);
+      padding: 14px 28px;
+      background: var(--accent);
+      color: var(--white); text-decoration: none;
+      font-size: 14px; font-weight: 500;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.3px;
+      transition: all 0.3s;
+    }
+    .btn-primary:hover { background: #d04e3c; transform: translateY(-1px); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: var(--spacing-sm);
+      padding: 14px 28px;
+      border: 1px solid var(--border-dark);
+      color: var(--cool-slate); text-decoration: none;
+      font-size: 14px; font-weight: 400;
+      border-radius: var(--radius-sm);
+      transition: all 0.3s;
+    }
+    .btn-outline:hover { border-color: var(--cool-slate); color: var(--white); }
+    .hero-scroll {
+      position: absolute; bottom: 40px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: var(--spacing-sm);
+      color: var(--muted-gray); font-size: 11px;
+      letter-spacing: 2px; text-transform: uppercase;
+      animation: scrollBounce 2s infinite;
+    }
+    .hero-scroll::before {
+      content: '';
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ── Douyin Achievement ── */
+    .douyin-achievement {
+      background: linear-gradient(135deg, #121212 0%, #1a1a2e 100%);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      margin: 80px auto;
+      max-width: 900px;
+      position: relative;
+      overflow: hidden;
+    }
+    .douyin-achievement::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(37,244,238,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .douyin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .douyin-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .douyin-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #25F4EE 0%, #FE2C55 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+    .douyin-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .douyin-subtitle {
+      font-size: 13px;
+      color: var(--cool-slate);
+    }
+    .douyin-stats {
+      display: flex;
+      gap: 32px;
+    }
+    .douyin-stat {
+      text-align: center;
+    }
+    .douyin-stat-number {
+      font-size: 28px;
+      font-weight: 700;
+      color: #25F4EE;
+      margin-bottom: 4px;
+    }
+    .douyin-stat-label {
+      font-size: 12px;
+      color: var(--cool-slate);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .douyin-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .douyin-account-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .douyin-avatar {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, #25F4EE 0%, #FE2C55 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+    .douyin-account-info h4 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .douyin-account-info p {
+      font-size: 13px;
+      color: var(--cool-slate);
+      margin-bottom: 8px;
+    }
+    .douyin-id {
+      font-size: 12px;
+      color: var(--accent);
+      font-family: monospace;
+    }
+    .douyin-account-card a {
+      flex: 1;
+      text-align: right;
+    }
+    .douyin-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #25F4EE 0%, #FE2C55 100%);
+      color: #000;
+      font-weight: 600;
+      font-size: 13px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .douyin-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37,244,238,0.3);
+    }
+    .douyin-highlight {
+      background: rgba(37,244,238,0.08);
+      border: 1px solid rgba(37,244,238,0.2);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      position: relative;
+    }
+    .douyin-highlight-tag {
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      background: linear-gradient(135deg, #25F4EE 0%, #FE2C55 100%);
+      color: #000;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .douyin-highlight h4 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 12px;
+      margin-top: 8px;
+    }
+    .douyin-highlight p {
+      font-size: 13px;
+      color: var(--cool-slate);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .douyin-highlight-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #25F4EE;
+      font-size: 13px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .douyin-highlight-link:hover {
+      text-decoration: underline;
+    }
+    .douyin-metrics {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+    .metric-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .metric-row:last-child { margin-bottom: 0; }
+    .metric-label {
+      font-size: 13px;
+      color: var(--cool-slate);
+      width: 70px;
+      flex-shrink: 0;
+    }
+    .metric-bar {
+      flex: 1;
+      height: 8px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .metric-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #25F4EE 0%, #FE2C55 100%);
+      border-radius: 4px;
+      transition: width 1s ease;
+    }
+    .metric-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: #25F4EE;
+      width: 60px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    
+    /* ── Personal Douyin Account ── */
+    .personal-douyin {
+      background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 40px;
+      margin: 80px auto;
+      max-width: 900px;
+      position: relative;
+      overflow: hidden;
+    }
+    .personal-douyin::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #25F4EE, #FE2C55, #25F4EE);
+    }
+    .personal-header {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 32px;
+    }
+    .personal-avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      border: 3px solid #25F4EE;
+      overflow: hidden;
+      background: linear-gradient(135deg, #25F4EE 0%, #FE2C55 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      color: #fff;
+    }
+    .personal-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .personal-info {
+      min-width: 0;
+    }
+    .personal-name {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .personal-id {
+      font-size: 13px;
+      color: var(--cool-slate);
+      margin-bottom: 8px;
+    }
+    .personal-bio {
+      font-size: 14px;
+      color: var(--silver);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .personal-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .personal-tag {
+      padding: 4px 12px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 20px;
+      font-size: 12px;
+      color: var(--silver);
+    }
+    .personal-tag.official {
+      background: rgba(37,244,238,0.15);
+      color: #25F4EE;
+      border: 1px solid rgba(37,244,238,0.3);
+    }
+    .personal-stats {
+      display: flex;
+      gap: 24px;
+    }
+    .personal-stat {
+      text-align: center;
+    }
+    .personal-stat-number {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .personal-stat-label {
+      font-size: 11px;
+      color: var(--cool-slate);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .personal-achievement {
+      background: rgba(0,0,0,0.3);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .achievement-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--silver);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .achievement-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(135deg, rgba(254,44,85,0.1) 0%, rgba(37,244,238,0.1) 100%);
+      border: 1px solid rgba(254,44,85,0.3);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    .achievement-play {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #25F4EE 0%, #FE2C55 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .achievement-content {
+      flex: 1;
+      min-width: 0;
+    }
+    .achievement-title-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .achievement-meta {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .achievement-tag {
+      font-size: 12px;
+      color: #25F4EE;
+    }
+    .achievement-views {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .achievement-link {
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #25F4EE 0%, #FE2C55 100%);
+      color: #000;
+      font-weight: 600;
+      font-size: 13px;
+      border-radius: 8px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .achievement-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37,244,238,0.3);
+    }
+    .personal-brands {
+      margin-bottom: 24px;
+    }
+    .brands-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--silver);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .brands-list {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-item {
+      padding: 8px 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      font-size: 14px;
+      color: var(--white);
+      font-weight: 500;
+    }
+    .personal-cta {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+    .personal-btn {
+      padding: 14px 32px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .personal-btn.primary {
+      background: linear-gradient(135deg, #25F4EE 0%, #FE2C55 100%);
+      color: #000;
+    }
+    .personal-btn.secondary {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white);
+    }
+    .personal-btn:hover {
+      transform: translateY(-2px);
+    }
+    
+    @media (max-width: 768px) {
+      .personal-douyin { margin: 40px 20px; padding: 24px; }
+      .personal-header { grid-template-columns: 1fr; text-align: center; }
+      .personal-avatar { margin: 0 auto; }
+      .personal-stats { justify-content: center; }
+      .achievement-card { flex-direction: column; text-align: center; }
+      .personal-cta { flex-direction: column; }
+    }
+    @media (max-width: 768px) {
+      .douyin-achievement { margin: 40px 20px; padding: 32px 24px; }
+      .douyin-header { flex-direction: column; align-items: flex-start; }
+      .douyin-stats { width: 100%; justify-content: space-around; }
+      .douyin-content { grid-template-columns: 1fr; }
+    }
+
+    /* ── Stats ── */
+    .stats-bar {
+      background: var(--dark-surface);
+      border-top: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .stats-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: var(--spacing-xl);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: var(--spacing-lg);
+    }
+    .stat-item {
+      text-align: center;
+      padding: var(--spacing-lg);
+      border-right: 1px solid var(--border-dark);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      font-size: 40px; font-weight: 700;
+      letter-spacing: -2px;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-number .accent { color: var(--accent); }
+    .stat-label {
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--cool-slate);
+      margin-top: var(--spacing-sm);
+    }
+
+    /* ── Visual Showcase ── */
+    .visual-showcase {
+      padding: var(--spacing-2xl) var(--spacing-xl);
+      background: linear-gradient(180deg, var(--black) 0%, #0a0a0a 50%, var(--black) 100%);
+    }
+    .showcase-inner {
+      max-width: 1400px; margin: 0 auto;
+    }
+    .showcase-project {
+      margin-top: var(--spacing-xl);
+      padding: var(--spacing-xl);
+      background: var(--dark-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+    }
+    .showcase-header { margin-bottom: var(--spacing-lg); }
+    .showcase-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 1px; padding: 4px 12px;
+      border-radius: 2px; margin-bottom: var(--spacing-md);
+    }
+    .showcase-header h3 {
+      font-size: 22px; font-weight: 600;
+      color: var(--white); margin-bottom: var(--spacing-sm);
+    }
+    .showcase-desc {
+      font-size: 13px; color: var(--cool-slate);
+    }
+    .showcase-gallery {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: var(--spacing-md);
+    }
+    .gallery-img {
+      width: 100%; aspect-ratio: 16/9;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-dark);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .gallery-img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 30px rgba(232, 93, 74, 0.2);
+      border-color: var(--accent);
+    }
+    .video-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: var(--spacing-lg);
+      margin-top: var(--spacing-lg);
+    }
+    .video-container video,
+    .video-container iframe.bilibili-player {
+      width: 100%;
+      height: 320px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-dark);
+      background: #000;
+    }
+    .thumbnail-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--spacing-sm);
+    }
+    .thumb-img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .thumb-img:hover {
+      border-color: var(--accent);
+      transform: scale(1.02);
+    }
+
+    /* ── About ── */
+    .about { padding: var(--spacing-2xl) var(--spacing-xl); }
+    .about-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: start;
+    }
+    .section-label {
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: var(--spacing-md);
+      display: flex; align-items: center; gap: var(--spacing-sm);
+    }
+    .section-label::before {
+      content: ''; width: 20px; height: 1px; background: var(--accent);
+    }
+    .section-title {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      line-height: 1.0;
+      color: var(--white);
+      margin-bottom: var(--spacing-lg);
+    }
+    .about-text {
+      font-size: 15px; font-weight: 300;
+      line-height: 1.8;
+      color: var(--cool-slate);
+      margin-bottom: var(--spacing-lg);
+    }
+    .about-highlights { display: flex; flex-direction: column; gap: var(--spacing-md); }
+    .highlight-item {
+      display: flex; align-items: flex-start; gap: var(--spacing-md);
+      padding: var(--spacing-md);
+      background: var(--dark-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+    }
+    .highlight-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: rgba(232,93,74,0.1);
+      border: 1px solid rgba(232,93,74,0.2);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .highlight-text h4 {
+      font-size: 14px; font-weight: 500;
+      color: var(--white); margin-bottom: 4px;
+    }
+    .highlight-text p { font-size: 13px; color: var(--cool-slate); line-height: 1.5; }
+
+    /* ── Experience ── */
+    .experience { padding: var(--spacing-2xl) var(--spacing-xl); background: var(--deep-black); }
+    .experience-inner { max-width: 1200px; margin: 0 auto; }
+    .section-desc {
+      font-size: 15px; color: var(--cool-slate);
+      line-height: 1.7; max-width: 600px;
+      margin-bottom: var(--spacing-xl);
+    }
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent), var(--border-dark));
+    }
+    .timeline-item {
+      position: relative; padding-bottom: var(--spacing-xl);
+    }
+    .timeline-item::before {
+      content: ''; position: absolute; left: -37px; top: 6px;
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(232,93,74,0.4);
+    }
+    .timeline-date {
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: var(--spacing-sm);
+    }
+    .timeline-company {
+      font-size: 18px; font-weight: 600;
+      letter-spacing: -0.3px;
+      color: var(--white); margin-bottom: 4px;
+    }
+    .timeline-role {
+      font-size: 13px; color: var(--cool-slate);
+      margin-bottom: var(--spacing-md);
+    }
+    .timeline-desc {
+      font-size: 14px; line-height: 1.7;
+      color: var(--muted-gray);
+      max-width: 600px;
+    }
+    .timeline-tags { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); margin-top: var(--spacing-md); }
+    .tag {
+      font-size: 11px; padding: 4px 10px;
+      background: var(--dark-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: 20px;
+      color: var(--cool-slate);
+    }
+
+    /* ── Skills ── */
+    .skills { padding: var(--spacing-2xl) var(--spacing-xl); }
+    .skills-inner { max-width: 1200px; margin: 0 auto; }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-md);
+      margin-top: var(--spacing-xl);
+    }
+    .skill-card {
+      padding: var(--spacing-lg);
+      background: var(--dark-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      transition: all 0.3s;
+    }
+    .skill-card:hover {
+      border-color: rgba(232,93,74,0.3);
+      transform: translateY(-2px);
+    }
+    .skill-header { display: flex; align-items: center; gap: var(--spacing-md); margin-bottom: var(--spacing-md); }
+    .skill-icon {
+      width: 40px; height: 40px;
+      background: rgba(232,93,74,0.1);
+      border: 1px solid rgba(232,93,74,0.2);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .skill-name { font-size: 15px; font-weight: 600; color: var(--white); }
+    .skill-bar {
+      height: 3px; background: var(--border-dark);
+      border-radius: 2px; margin: var(--spacing-md) 0 var(--spacing-sm);
+      overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%; background: var(--accent);
+      border-radius: 2px;
+      position: relative;
+    }
+    .skill-fill::after {
+      content: '';
+      position: absolute; right: 0; top: -2px;
+      width: 6px; height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(232,93,74,0.6);
+    }
+    .skill-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted-gray); }
+    .skill-desc { font-size: 13px; line-height: 1.6; color: var(--cool-slate); }
+
+    /* ── Works ── */
+    .works { padding: var(--spacing-2xl) var(--spacing-xl); background: var(--deep-black); }
+    .works-inner { max-width: 1200px; margin: 0 auto; }
+    .works-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: var(--spacing-lg);
+      margin-top: var(--spacing-xl);
+    }
+    .work-card {
+      background: var(--dark-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .work-card:hover { border-color: rgba(232,93,74,0.4); transform: translateY(-3px); }
+    .work-thumb {
+      height: 220px;
+      background: linear-gradient(135deg, var(--dark-surface), #111);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .work-thumb::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(232,93,74,0.15), transparent);
+    }
+    .work-thumb-icon { font-size: 48px; opacity: 0.5; }
+    .work-thumb img {
+      width: 100%; height: 100%; object-fit: cover;
+      position: absolute; inset: 0; z-index: 1;
+    }
+    .work-badge {
+      position: absolute; top: var(--spacing-md); left: var(--spacing-md);
+      background: var(--accent); color: var(--white);
+      font-size: 10px; font-weight: 600; letter-spacing: 1px;
+      padding: 4px 10px; border-radius: 2px;
+      z-index: 2;
+    }
+    .work-info { padding: var(--spacing-lg); }
+    .work-type {
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--accent); margin-bottom: var(--spacing-sm);
+    }
+    .work-title { font-size: 17px; font-weight: 600; color: var(--white); margin-bottom: var(--spacing-sm); }
+    .work-desc { font-size: 13px; color: var(--cool-slate); line-height: 1.6; }
+    .work-meta {
+      display: flex; gap: var(--spacing-md); margin-top: var(--spacing-md);
+      font-size: 12px; color: var(--muted-gray);
+    }
+    .work-meta span { display: flex; align-items: center; gap: 4px; }
+
+    /* ── Education ── */
+    .education { padding: var(--spacing-2xl) var(--spacing-xl); }
+    .education-inner { max-width: 1200px; margin: 0 auto; }
+    .edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing-lg); margin-top: var(--spacing-xl); }
+    .edu-card {
+      padding: var(--spacing-xl);
+      background: var(--dark-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+    }
+    .edu-card .section-label { margin-bottom: var(--spacing-sm); }
+    .edu-school { font-size: 18px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+    .edu-degree { font-size: 13px; color: var(--cool-slate); margin-bottom: var(--spacing-md); }
+    .edu-desc { font-size: 14px; color: var(--muted-gray); line-height: 1.7; }
+
+    /* ── Contact ── */
+    .contact { padding: var(--spacing-2xl) var(--spacing-xl); background: var(--deep-black); }
+    .contact-inner { max-width: 800px; margin: 0 auto; text-align: center; }
+    .contact .section-title { margin-bottom: var(--spacing-md); }
+    .contact .section-desc { margin: 0 auto var(--spacing-xl); text-align: center; }
+    .contact-info { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--spacing-lg); margin-bottom: var(--spacing-xl); }
+    .contact-item {
+      display: flex; align-items: center; gap: var(--spacing-sm);
+      font-size: 14px; color: var(--cool-slate);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-item:hover { color: var(--white); }
+    .contact-item .icon { font-size: 16px; }
+    .contact-cta {
+      display: inline-flex; align-items: center; gap: var(--spacing-sm);
+      padding: 16px 36px;
+      background: var(--accent);
+      color: var(--white); text-decoration: none;
+      font-size: 15px; font-weight: 500;
+      border-radius: var(--radius-sm);
+      transition: all 0.3s;
+    }
+    .contact-cta:hover { background: #d04e3c; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,93,74,0.3); }
+
+    /* ── Wedding Section - 全宽长图画廊 ── */
+    .wedding {
+      padding: var(--spacing-2xl) 0;
+      background: var(--deep-black);
+    }
+    .wedding-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0 var(--spacing-xl);
+    }
+    .wedding .section-label {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: var(--spacing-sm);
+    }
+    .wedding .section-title {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: var(--spacing-sm);
+    }
+    .wedding .section-desc {
+      color: var(--cool-slate);
+      margin-bottom: var(--spacing-xl);
+    }
+    
+    /* 全宽横向滚动画廊 */
+    .wedding-gallery {
+      display: flex;
+      gap: var(--spacing-lg);
+      overflow-x: auto;
+      padding: var(--spacing-md) var(--spacing-xl) var(--spacing-xl);
+      margin: 0 calc(-1 * var(--spacing-xl));
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent) var(--border-dark);
+    }
+    .wedding-gallery::-webkit-scrollbar {
+      height: 6px;
+    }
+    .wedding-gallery::-webkit-scrollbar-track {
+      background: var(--border-dark);
+      border-radius: 3px;
+    }
+    .wedding-gallery::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 3px;
+    }
+    .wedding-item {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+    .wedding-item:nth-child(1) { width: 32%; min-width: 400px; }
+    .wedding-item:nth-child(2) { width: 28%; min-width: 350px; }
+    .wedding-item:nth-child(3) { width: 35%; min-width: 450px; }
+    .wedding-item:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 30px 80px rgba(232,93,74,0.3);
+    }
+    .wedding-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      max-height: 70vh;
+    }
+    .wedding-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: var(--spacing-xl) var(--spacing-lg);
+      background: linear-gradient(transparent, rgba(0,0,0,0.85));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .wedding-item:hover .wedding-overlay {
+      opacity: 1;
+    }
+    .wedding-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .wedding-subtitle {
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+    
+    @media (max-width: 768px) {
+      .wedding-gallery {
+        gap: var(--spacing-md);
+        padding: var(--spacing-sm) var(--spacing-md) var(--spacing-lg);
+      }
+      .wedding-item { min-width: 280px !important; }
+      .wedding-item img { max-height: 50vh; }
+    }
+
+    /* ── Portrait Section - 凌乱艺术排版 ── */
+    .portrait {
+      padding: var(--spacing-2xl) var(--spacing-xl);
+      background: var(--deep-black);
+      min-height: 100vh;
+    }
+    .portrait-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .portrait .section-label {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: var(--spacing-sm);
+    }
+    .portrait .section-title {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: var(--spacing-sm);
+    }
+    .portrait .section-desc {
+      color: var(--cool-slate);
+      margin-bottom: var(--spacing-2xl);
+    }
+    
+    /* 艺术拼贴布局 - 瀑布流错落 */
+    .portrait-collage {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--spacing-lg);
+      padding-bottom: var(--spacing-xl);
+    }
+    .portrait-item {
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+    /* 竖版照片2:3比例 */
+    .portrait-item.portrait-v { aspect-ratio: 2/3; }
+    /* 横版照片3:2比例 */
+    .portrait-item.portrait-h { aspect-ratio: 3/2; }
+    .portrait-item:hover {
+      transform: scale(1.03);
+      z-index: 10;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+    }
+    .portrait-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .portrait-item:hover img {
+      transform: scale(1.05);
+    }
+    .portrait-num {
+      position: absolute;
+      bottom: var(--spacing-md);
+      left: var(--spacing-md);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 1px;
+      background: rgba(0,0,0,0.5);
+      padding: 4px 10px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+    }
+    
+    /* 各图片宽度 - 凌乱分布 */
+    .portrait-item:nth-child(1) { width: 32%; transform: rotate(-1deg); }
+    .portrait-item:nth-child(2) { width: 26%; transform: rotate(2deg); margin-top: 40px; }
+    .portrait-item:nth-child(3) { width: 28%; transform: rotate(1.5deg); }
+    .portrait-item:nth-child(4) { width: 30%; transform: rotate(-2deg); margin-top: -20px; }
+    .portrait-item:nth-child(5) { width: 25%; transform: rotate(1deg); }
+    .portrait-item:nth-child(6) { width: 32%; transform: rotate(2.5deg); margin-top: 30px; }
+    .portrait-item:nth-child(7) { width: 27%; transform: rotate(-1.5deg); }
+    .portrait-item:nth-child(8) { width: 24%; transform: rotate(1deg); margin-top: -10px; }
+    .portrait-item:nth-child(9) { width: 45%; transform: rotate(-0.5deg); margin-top: 20px; }
+    
+    @media (max-width: 1024px) {
+      .portrait-collage { gap: var(--spacing-md); }
+      .portrait-item { margin-top: 0 !important; }
+      .portrait-item:nth-child(odd) { width: 48%; }
+      .portrait-item:nth-child(even) { width: 48%; }
+      .portrait-item:nth-child(9) { width: 70%; }
+    }
+    @media (max-width: 768px) {
+      .portrait-item, .portrait-item:nth-child(odd), .portrait-item:nth-child(even) { 
+        width: 100% !important; 
+        margin-top: 0 !important;
+        transform: rotate(0deg) !important;
+      }
+      .portrait-item:nth-child(9) { width: 100% !important; }
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: var(--spacing-xl);
+      border-top: 1px solid var(--border-dark);
+      text-align: center;
+    }
+    footer p { font-size: 12px; color: var(--muted-gray); }
+    footer .name { font-size: 14px; font-weight: 600; color: var(--cool-slate); margin-bottom: var(--spacing-sm); }
+    footer .accent { color: var(--accent); }
+
+    /* ── Film Grain Overlay ── */
+    .grain {
+      position: fixed; inset: 0; z-index: 9999;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 128px 128px;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      nav .nav-links { display: none; }
+      .about-inner { grid-template-columns: 1fr; gap: 48px; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border-dark); }
+      .skills-grid { grid-template-columns: 1fr; }
+      .works-grid { grid-template-columns: 1fr; }
+      .edu-grid { grid-template-columns: 1fr; }
+      .hero-name { letter-spacing: -1.5px; }
+      .hero-content { padding: 100px var(--spacing-lg) var(--spacing-xl); }
+      .showcase-gallery { grid-template-columns: repeat(2, 1fr); }
+      .video-layout { grid-template-columns: 1fr; }
+      .thumbnail-list { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Film Grain -->
+<div class="grain"></div>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-logo">Zhang<span>.</span>Kaishuai</div>
+  <div class="nav-links">
+    <a href="#showcase">视觉作品</a>
+    <a href="#wedding">婚礼跟拍</a>
+    <a href="#portrait">写真作品</a>
+    <a href="#about">关于我</a>
+    <a href="#experience">经历</a>
+    <a href="#skills">技能</a>
+    <a href="#contact" class="nav-cta">联系我</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-label">影视创作人 · 新媒体运营</div>
+    <h1 class="hero-name">张<span class="highlight">凯</span>帅</h1>
+    <div class="hero-tagline">
+      <span class="tagline-icon">⚡</span>
+      <span class="tagline-text">以结果为导向 · 拥抱技术变革</span>
+    </div>
+    <div class="hero-philosophy">
+      洞察市场变化 · 不断迭代 · 与团队共创增长
+    </div>
+    <p class="hero-role">摄影摄像师 · 独立创作者 · 新媒体操盘手</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><span class="dot"></span>4年影视行业经验</div>
+      <div class="hero-meta-item"><span class="dot"></span>男 · 25岁</div>
+      <div class="hero-meta-item"><span class="dot"></span>郑州</div>
+    </div>
+    <div class="hero-actions">
+      <a href="#douyin" class="btn-primary">查看作品 ▶</a>
+      <a href="#contact" class="btn-outline">获取联系</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- Stats -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-number">4<span class="accent">+</span></div>
+      <div class="stat-label">年行业经验</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">2300<span class="accent">万+</span></div>
+      <div class="stat-label">全网作品播放量</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">3<span class="accent">+</span></div>
+      <div class="stat-label">家公司经历</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">20<span class="accent">+</span></div>
+      <div class="stat-label">成功项目案例</div>
+    </div>
+  </div>
+</div>
+
+<!-- Douyin Achievement -->
+<div class="douyin-achievement" id="douyin">
+  <div class="douyin-header">
+    <div class="douyin-label">
+      <div class="douyin-icon">📱</div>
+      <div>
+        <div class="douyin-title">新媒体运营战绩</div>
+        <div class="douyin-subtitle">2025年8月-11月 任职期间 · 二手车公司官方账号</div>
+      </div>
+    </div>
+    <div class="douyin-stats">
+      <div class="douyin-stat">
+        <div class="douyin-stat-number">50万+</div>
+        <div class="douyin-stat-label">单作品播放</div>
+      </div>
+      <div class="douyin-stat">
+        <div class="douyin-stat-number">32</div>
+        <div class="douyin-stat-label">运营作品数</div>
+      </div>
+      <div class="douyin-stat">
+        <div class="douyin-stat-number">1600万+</div>
+        <div class="douyin-stat-label">累计播放量</div>
+      </div>
+      <div class="douyin-stat">
+        <div class="douyin-stat-number">1人</div>
+        <div class="douyin-stat-label">全流程独立</div>
+      </div>
+    </div>
+  </div>
+  <div class="douyin-content">
+    <div class="douyin-account-card">
+      <div class="douyin-avatar">🚗</div>
+      <div class="douyin-account-info">
+        <h4>大飞只搞车</h4>
+        <p>二手车公司官方账号 · 全权负责账号运营</p>
+        <div class="douyin-id">抖音号：36370948960</div>
+      </div>
+      <a href="https://v.douyin.com/dVVl0JbiE38/" target="_blank">
+        <div class="douyin-cta">查看主页 →</div>
+      </a>
+    </div>
+    <div class="douyin-metrics">
+      <div class="douyin-highlight-tag" style="position:static;margin-bottom:16px;display:inline-block;">运营战绩</div>
+      <div class="metric-row">
+        <span class="metric-label">单作品播放</span>
+        <div class="metric-bar"><div class="metric-fill" style="width:85%"></div></div>
+        <span class="metric-value">50万+</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">最高单条</span>
+        <div class="metric-bar"><div class="metric-fill" style="width:100%"></div></div>
+        <span class="metric-value">100万+</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">累计播放</span>
+        <div class="metric-bar"><div class="metric-fill" style="width:95%"></div></div>
+        <span class="metric-value">1600万+</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 个人抖音账号 -->
+<div class="personal-douyin">
+  <div class="personal-header">
+    <div class="personal-avatar">
+      <img src="assets/avatar_kai.jpg" alt="凯" onerror="this.style.display='none';this.parentElement.innerHTML='👤'">
+    </div>
+    <div class="personal-info">
+      <div class="personal-name">凯</div>
+      <div class="personal-id">抖音号：gzz13888</div>
+      <div class="personal-bio">尽自己专业所能，为基层一线人员。多一些真诚，少一些消极。愿大家美好，望世界和平</div>
+      <div class="personal-tags">
+        <span class="personal-tag official">✓ 官方合作</span>
+        <span class="personal-tag">河南·郑州</span>
+      </div>
+    </div>
+    <div class="personal-stats">
+      <div class="personal-stat">
+        <div class="personal-stat-number">51.9万</div>
+        <div class="personal-stat-label">获赞</div>
+      </div>
+      <div class="personal-stat">
+        <div class="personal-stat-number">3.7万</div>
+        <div class="personal-stat-label">粉丝</div>
+      </div>
+      <div class="personal-stat">
+        <div class="personal-stat-number">700万</div>
+        <div class="personal-stat-label">最高播放</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="personal-achievement">
+    <div class="achievement-title">🎯 最高流量作品</div>
+    <div class="achievement-card">
+      <div class="achievement-play">▶</div>
+      <div class="achievement-content">
+        <div class="achievement-title-text">今天当领导，开展专项会议，实现实际进步</div>
+        <div class="achievement-meta">
+          <span class="achievement-tag">#校园</span>
+          <span class="achievement-views">👁 700万+ 播放</span>
+        </div>
+      </div>
+      <a href="https://v.douyin.com/UaBiZyJhuyw/" target="_blank" class="achievement-link">观看 →</a>
+    </div>
+  </div>
+  
+  <div class="personal-brands">
+    <div class="brands-title">🏆 品牌合作</div>
+    <div class="brands-list">
+      <span class="brand-item">阿里巴巴</span>
+      <span class="brand-item">士力架</span>
+      <span class="brand-item">汤臣倍健</span>
+      <span class="brand-item">转转</span>
+    </div>
+  </div>
+  
+  <div class="personal-cta">
+    <a href="https://v.douyin.com/fnb1I-IX1GA/" target="_blank" class="personal-btn primary">查看个人主页 →</a>
+    <a href="https://v.douyin.com/UaBiZyJhuyw/" target="_blank" class="personal-btn secondary">观看最高播放作品 →</a>
+  </div>
+</div>
+
+<!-- Visual Showcase -->
+<section class="visual-showcase" id="showcase">
+  <div class="showcase-inner">
+    <div class="section-label">视觉作品</div>
+    <h2 class="section-title">镜头语言</h2>
+    <p class="section-desc">用画面讲述故事，用光影传递温度</p>
+    
+    <!-- 作品1: 慧康佳苑 -->
+    <div class="showcase-project">
+      <div class="showcase-header">
+        <div class="showcase-tag">政府项目</div>
+        <h3>慧康佳苑人才公寓</h3>
+        <p class="showcase-desc">政府房地产宣传片 | 展现城市风貌与政府待人之温度</p>
+      </div>
+      <div class="video-layout">
+        <div class="video-container">
+          <iframe 
+            src="https://player.bilibili.com/player.html?bvid=BV1rWQiBPEgr&autoplay=0" 
+            class="bilibili-player"
+            scrolling="no" 
+            frameborder="0" 
+            allowfullscreen="true">
+          </iframe>
+        </div>
+        <div class="thumbnail-list">
+          <img src="assets/huikang_1.jpg" alt="场景1" class="thumb-img">
+          <img src="assets/huikang_2.jpg" alt="场景2" class="thumb-img">
+          <img src="assets/huikang_3.jpg" alt="场景3" class="thumb-img">
+          <img src="assets/huikang_4.jpg" alt="场景4" class="thumb-img">
+          <img src="assets/huikang_5.jpg" alt="场景5" class="thumb-img">
+          <img src="assets/huikang_6.jpg" alt="场景6" class="thumb-img">
+        </div>
+      </div>
+    </div>
+    
+    <!-- 作品2: 妇幼保健院 -->
+    <div class="showcase-project">
+      <div class="showcase-header">
+        <div class="showcase-tag">商业广告</div>
+        <h3>郑州市妇幼保健院</h3>
+        <p class="showcase-desc">医院宣传片 | 展现专业与温馨的一条龙服务</p>
+      </div>
+      <div class="video-layout">
+        <div class="video-container">
+          <iframe 
+            src="https://player.bilibili.com/player.html?bvid=BV1i2QYBDEd6&autoplay=0" 
+            class="bilibili-player"
+            scrolling="no" 
+            frameborder="0" 
+            allowfullscreen="true">
+          </iframe>
+        </div>
+        <div class="thumbnail-list">
+          <img src="assets/hospital_1.jpg" alt="场景1" class="thumb-img">
+          <img src="assets/hospital_2.jpg" alt="场景2" class="thumb-img">
+          <img src="assets/hospital_3.jpg" alt="场景3" class="thumb-img">
+          <img src="assets/hospital_4.jpg" alt="场景4" class="thumb-img">
+          <img src="assets/hospital_5.jpg" alt="场景5" class="thumb-img">
+          <img src="assets/hospital_6.jpg" alt="场景6" class="thumb-img">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wedding Photography -->
+<section class="wedding" id="wedding">
+  <div class="wedding-inner">
+    <div class="section-label">婚礼跟拍</div>
+    <h2 class="section-title">记录人生最重要的时刻</h2>
+    <p class="section-desc">用镜头捕捉婚礼的每一个珍贵瞬间</p>
+    
+    <div class="wedding-gallery">
+      <div class="wedding-item">
+        <img src="assets/wedding_1.jpg" alt="婚礼跟拍作品1">
+        <div class="wedding-overlay">
+          <div class="wedding-title">婚礼纪实</div>
+          <div class="wedding-subtitle">WEDDING DOCUMENTARY</div>
+        </div>
+      </div>
+      <div class="wedding-item">
+        <img src="assets/wedding_2.jpg" alt="婚礼跟拍作品2">
+        <div class="wedding-overlay">
+          <div class="wedding-title">幸福瞬间</div>
+          <div class="wedding-subtitle">HAPPY MOMENTS</div>
+        </div>
+      </div>
+      <div class="wedding-item">
+        <img src="assets/wedding_3.jpg" alt="婚礼跟拍作品3">
+        <div class="wedding-overlay">
+          <div class="wedding-title">浪漫时刻</div>
+          <div class="wedding-subtitle">ROMANTIC MOMENTS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Portrait Photography -->
+<section class="portrait" id="portrait">
+  <div class="portrait-inner">
+    <div class="section-label">写真作品</div>
+    <h2 class="section-title">服装设计写真</h2>
+    <p class="section-desc">用镜头捕捉服装与人物的情绪对话</p>
+    
+    <!-- 凌乱艺术拼贴 -->
+    <div class="portrait-collage">
+      <div class="portrait-item portrait-v">
+        <img src="assets/portrait_1.jpg" alt="服装设计写真1">
+        <span class="portrait-num">01</span>
+      </div>
+      <div class="portrait-item portrait-v">
+        <img src="assets/portrait_2.jpg" alt="服装设计写真2">
+        <span class="portrait-num">02</span>
+      </div>
+      <div class="portrait-item portrait-v">
+        <img src="assets/portrait_3.jpg" alt="服装设计写真3">
+        <span class="portrait-num">03</span>
+      </div>
+      <div class="portrait-item portrait-v">
+        <img src="assets/portrait_4.jpg" alt="服装设计写真4">
+        <span class="portrait-num">04</span>
+      </div>
+      <div class="portrait-item portrait-v">
+        <img src="assets/portrait_5.jpg" alt="服装设计写真5">
+        <span class="portrait-num">05</span>
+      </div>
+      <div class="portrait-item portrait-v">
+        <img src="assets/portrait_6.jpg" alt="服装设计写真6">
+        <span class="portrait-num">06</span>
+      </div>
+      <div class="portrait-item portrait-v">
+        <img src="assets/portrait_7.jpg" alt="服装设计写真7">
+        <span class="portrait-num">07</span>
+      </div>
+      <div class="portrait-item portrait-v">
+        <img src="assets/portrait_8.jpg" alt="服装设计写真8">
+        <span class="portrait-num">08</span>
+      </div>
+      <div class="portrait-item portrait-v">
+        <img src="assets/portrait_9.jpg" alt="服装设计写真9">
+        <span class="portrait-num">09</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- About -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div>
+      <div class="section-label">关于我</div>
+      <h2 class="section-title">以达到共同目的为主，<br>不断迭代，不断革新</h2>
+    </div>
+    <div>
+      <p class="about-text">
+        本人独立摄影摄像师，深耕<strong style="color:#fff">新媒体运营</strong>与<strong style="color:#fff">编导策划</strong>领域多年，曾服务过二手车、婚礼宴会、好物推荐等多种行业类型，具备从内容策划、拍摄执行到后期制作的全链路操盘能力。擅于运用 <strong style="color:#fff">AI 辅助</strong>提升创作效率，紧跟时代趋势，持续迭代内容方法论。
+      </p>
+      <p class="about-text">
+        照片与视频思维并重，后期修图、调色逻辑清晰，拍摄过微电影，有丰富的独立创作经验。擅长镜头语言视觉表达，作品涵盖广告短片、宣传片、人像等多种类型。
+      </p>
+      <div class="about-highlights">
+        <div class="highlight-item">
+          <div class="highlight-icon">🎬</div>
+          <div class="highlight-text">
+            <h4>新媒体 · 编导操盘</h4>
+            <p>全链路内容运营，覆盖二手车、婚礼宴会、好物推荐等多行业</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">✂️</div>
+          <div class="highlight-text">
+            <h4>百万播放爆款</h4>
+            <p>运营账号实现百万播放量，获得大量品牌曝光</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon">🤖</div>
+          <div class="highlight-text">
+            <h4>AI + 影像融合</h4>
+            <p>善于运用 AI 辅助拍摄与后期制作，持续迭代，与时俱进</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section class="experience" id="experience">
+  <div class="experience-inner">
+    <div class="section-label">职业经历</div>
+    <h2 class="section-title">走过的路，<br>留下的作品</h2>
+    <p class="section-desc">从内容运营到拍摄执行，积累了从创意策划到成片输出的全链路实战经验。</p>
+    
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">2025.07 — 2025.12</div>
+        <div class="timeline-company">河南众星行汽车科技有限公司</div>
+        <div class="timeline-role">运营策划</div>
+        <p class="timeline-desc">根据行业网络趋势制定短视频拍摄方向，负责整体内容运营；策划创意内容及分镜头脚本，提升视频吸引力与用户粘性；参与视频拍摄及后期剪辑，确保内容高质量输出。</p>
+        <p class="timeline-desc" style="margin-top:8px; color: var(--accent);">🏆 取得百万播放，视频系列热门，获得大量品牌曝光知名度</p>
+        <div class="timeline-tags">
+          <span class="tag">内容运营</span><span class="tag">短视频策划</span><span class="tag">拍摄剪辑</span><span class="tag">抖音运营</span>
+        </div>
+      </div>
+      
+      <div class="timeline-item">
+        <div class="timeline-date">2023.01 — 2023.08</div>
+        <div class="timeline-company">郑州老兵餐饮管理有限公司</div>
+        <div class="timeline-role">新媒体</div>
+        <p class="timeline-desc">外出出差拍摄、产品拍摄、产品剪辑。主要担任拍摄剪辑工作，涵盖餐饮品牌宣传片、菜单视觉拍摄等任务。</p>
+        <div class="timeline-tags">
+          <span class="tag">出差拍摄</span><span class="tag">产品摄影</span><span class="tag">商业剪辑</span>
+        </div>
+      </div>
+      
+      <div class="timeline-item">
+        <div class="timeline-date">2022.05 — 2022.12</div>
+        <div class="timeline-company">河南相豫网网络科技有限公司</div>
+        <div class="timeline-role">摄影 / 摄像</div>
+        <p class="timeline-desc">人像摄影、摄影摄像、广告短片、门店短片。运用镜头语言进行视觉表达宣传片创作，涵盖多种商业场景。</p>
+        <div class="timeline-tags">
+          <span class="tag">人像摄影</span><span class="tag">广告短片</span><span class="tag">视觉表达</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section class="skills" id="skills">
+  <div class="skills-inner">
+    <div class="section-label">专业技能</div>
+    <h2 class="section-title">技术栈</h2>
+    
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-header">
+          <div class="skill-icon">📷</div>
+          <div class="skill-name">摄影摄像</div>
+        </div>
+        <p class="skill-desc">熟练掌握各类拍摄设备，涵盖人像、产品、活动、宣传片等多种场景</p>
+        <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+        <div class="skill-meta"><span>4年+</span><span>95%</span></div>
+      </div>
+      
+      <div class="skill-card">
+        <div class="skill-header">
+          <div class="skill-icon">✂️</div>
+          <div class="skill-name">后期剪辑</div>
+        </div>
+        <p class="skill-desc">Premiere Pro / DaVinci Resolve，精通叙事节奏与风格化表达</p>
+        <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+        <div class="skill-meta"><span>4年+</span><span>90%</span></div>
+      </div>
+      
+      <div class="skill-card">
+        <div class="skill-header">
+          <div class="skill-icon">🎨</div>
+          <div class="skill-name">调色视觉</div>
+        </div>
+        <p class="skill-desc">DaVinci Resolve 专业调色，一级校色与风格化调色并重</p>
+        <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+        <div class="skill-meta"><span>3年+</span><span>88%</span></div>
+      </div>
+      
+      <div class="skill-card">
+        <div class="skill-header">
+          <div class="skill-icon">🎬</div>
+          <div class="skill-name">内容运营</div>
+        </div>
+        <p class="skill-desc">抖音/B站账号运营，策划+拍摄+剪辑全链路操盘，百万播放案例</p>
+        <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+        <div class="skill-meta"><span>2年+</span><span>92%</span></div>
+      </div>
+      
+      <div class="skill-card">
+        <div class="skill-header">
+          <div class="skill-icon">🤖</div>
+          <div class="skill-name">AI 辅助创作</div>
+        </div>
+        <p class="skill-desc">善用 AI 工具辅助拍摄策划与后期制作，提升创作效率</p>
+        <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+        <div class="skill-meta"><span>2年+</span><span>80%</span></div>
+      </div>
+      
+      <div class="skill-card">
+        <div class="skill-header">
+          <div class="skill-icon">📋</div>
+          <div class="skill-name">分镜头脚本</div>
+        </div>
+        <p class="skill-desc">创意策划、分镜头脚本创作，提升视频吸引力与用户粘性</p>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+        <div class="skill-meta"><span>2年+</span><span>85%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Education -->
+<section class="education" id="education">
+  <div class="education-inner">
+    <div class="section-label">教育背景</div>
+    <h2 class="section-title">专业训练</h2>
+    
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="section-label">大专 · 2022-2025</div>
+        <div class="edu-school">河南艺术职业学院</div>
+        <div class="edu-degree">编导专业</div>
+        <p class="edu-desc">系统学习导演、编剧、摄影专业知识，为影视创作打下坚实基础。</p>
+      </div>
+      <div class="edu-card">
+        <div class="section-label">中专 · 2020-2022</div>
+        <div class="edu-school">郑州电子信息工程学校</div>
+        <div class="edu-degree">数字影像专业</div>
+        <p class="edu-desc">学习数字影像技术、摄影摄像基础，开启影像创作之路。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-label">联系我</div>
+    <h2 class="section-title">一起创作</h2>
+    <p class="section-desc">有拍摄项目、内容合作或创意交流想法，欢迎联系我。</p>
+    
+    <div class="contact-info">
+      <div class="contact-item">
+        <span class="icon">📱</span>
+        <span>17788104336</span>
+      </div>
+      <div class="contact-item">
+        <span class="icon">📧</span>
+        <span>1196506849@qq.com</span>
+      </div>
+      <div class="contact-item">
+        <span class="icon">📍</span>
+        <span>郑州</span>
+      </div>
+    </div>
+    
+    <a href="tel:17788104336" class="contact-cta">📞 立即拨打</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="name">张凯帅 <span class="accent">·</span> 摄影摄像师</div>
+  <p>© 2026 · 用镜头讲述故事 · 感谢你的关注</p>
+</footer>
+
+<script>
+  // Smooth scroll for nav links
+  document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Nav background on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(0,0,0,0.9)';
+    } else {
+      nav.style.background = 'rgba(0,0,0,0.6)';
+    }
+  });
+
+  // Intersection Observer for fade-in
+  const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.timeline-item, .skill-card, .work-card, .edu-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
